@@ -1,0 +1,32 @@
+name: Aggrega eventi
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aggregatore
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Genera events.json
+        env:
+          TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+        run: node aggregate.mjs
+      - name: Commit del feed
+        run: |
+          git config user.name "vedinapoli-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add events.json geocache.json || true
+          git commit -m "feed: aggiornamento $(date -u +%FT%TZ)" || echo "niente da committare"
+          git push
