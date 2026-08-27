@@ -1,0 +1,10 @@
+{
+  "name": "vedinapoli-aggregatore",
+  "version": "1.0.0",
+  "description": "Raccoglie eventi di nicchia (sagre, cene spettacolo, feste) della Campania da più fonti e produce events.json",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node aggregate.mjs"
+  }
+}
